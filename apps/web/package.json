@@ -1,0 +1,28 @@
+{
+  "name": "aegis-terminal",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3140",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3140",
+    "typecheck": "tsc --noEmit",
+    "test:tour": "node --test tests/workspace-tour.cjs",
+    "contracts": "openapi-typescript ../../contracts/openapi.json -o lib/api-schema.ts"
+  },
+  "dependencies": {
+    "echarts": "6.0.0",
+    "lucide-react": "0.468.0",
+    "next": "16.3.8",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "openapi-typescript": "7.10.1",
+    "typescript": "5.9.3"
+  }
+}

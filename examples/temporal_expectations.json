@@ -1,0 +1,112 @@
+[
+  {
+    "case_id": "market_before_ingestion",
+    "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+    "logical_key": "aster/revenue/USD/2025q4/standalone",
+    "temporal": {
+      "mode": "market_as_of",
+      "as_of": "2026-01-08T12:00:00Z"
+    },
+    "expected_value": "100",
+    "expected_record_id": "615d488c-b1e3-5cd9-ba53-7fe276e217e5"
+  },
+  {
+    "case_id": "system_before_ingestion",
+    "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+    "logical_key": "aster/revenue/USD/2025q4/standalone",
+    "temporal": {
+      "mode": "system_as_of",
+      "as_of": "2026-01-08T12:00:00Z"
+    },
+    "expected_value": null,
+    "expected_record_id": null
+  },
+  {
+    "case_id": "market_original",
+    "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+    "logical_key": "aster/revenue/USD/2025q4/standalone",
+    "temporal": {
+      "mode": "market_as_of",
+      "as_of": "2026-01-15T12:00:00Z"
+    },
+    "expected_value": "100",
+    "expected_record_id": "615d488c-b1e3-5cd9-ba53-7fe276e217e5"
+  },
+  {
+    "case_id": "system_original",
+    "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+    "logical_key": "aster/revenue/USD/2025q4/standalone",
+    "temporal": {
+      "mode": "system_as_of",
+      "as_of": "2026-01-15T12:00:00Z"
+    },
+    "expected_value": "100",
+    "expected_record_id": "615d488c-b1e3-5cd9-ba53-7fe276e217e5"
+  },
+  {
+    "case_id": "market_revised",
+    "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+    "logical_key": "aster/revenue/USD/2025q4/standalone",
+    "temporal": {
+      "mode": "market_as_of",
+      "as_of": "2026-02-04T12:00:00Z"
+    },
+    "expected_value": "90",
+    "expected_record_id": "7e3c5ebc-b6a5-5c76-a521-619f74d61ad4"
+  },
+  {
+    "case_id": "system_revised",
+    "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+    "logical_key": "aster/revenue/USD/2025q4/standalone",
+    "temporal": {
+      "mode": "system_as_of",
+      "as_of": "2026-02-04T12:00:00Z"
+    },
+    "expected_value": "90",
+    "expected_record_id": "7e3c5ebc-b6a5-5c76-a521-619f74d61ad4"
+  },
+  {
+    "case_id": "unknown_market_excluded",
+    "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+    "logical_key": "synthetic/unknown_price",
+    "temporal": {
+      "mode": "market_as_of",
+      "as_of": "2026-01-15T12:00:00Z"
+    },
+    "expected_value": null,
+    "expected_record_id": null
+  },
+  {
+    "case_id": "unknown_system_captured",
+    "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+    "logical_key": "synthetic/unknown_price",
+    "temporal": {
+      "mode": "system_as_of",
+      "as_of": "2026-01-15T12:00:00Z"
+    },
+    "expected_value": "50",
+    "expected_record_id": "88758fbf-576d-5181-ab9e-ff719bd98c2c"
+  },
+  {
+    "case_id": "date_only_intraday_excluded",
+    "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+    "logical_key": "synthetic/date_only_index",
+    "temporal": {
+      "mode": "market_as_of",
+      "as_of": "2026-01-06T12:00:00Z"
+    },
+    "expected_value": null,
+    "expected_record_id": null
+  },
+  {
+    "case_id": "date_only_after_upper_bound",
+    "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+    "logical_key": "synthetic/date_only_index",
+    "temporal": {
+      "mode": "market_as_of",
+      "as_of": "2026-01-07T12:00:00Z"
+    },
+    "expected_value": "7",
+    "expected_record_id": "7c50fa60-d6c8-5c09-b6c3-17eb77c585cb"
+  }
+]

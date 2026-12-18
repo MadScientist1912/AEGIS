@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0",
+  "default_profile": "fixture",
+  "institutional_runtime_policy": "config/institutional_profiles.json",
+  "sources": [
+    {
+      "source_id": "128e2f5d-9761-5e97-b22a-1b78e9a4c642",
+      "slug": "synthetic",
+      "description": "Bundled synthetic fixture",
+      "transport": "fixture",
+      "enabled_by_default": true,
+      "configuration_state": "ready",
+      "secret_environment_variables": [],
+      "documentation_url": null,
+      "activation_requirements": [],
+      "permissions": {
+        "storage": true,
+        "analysis": true,
+        "model_processing": true,
+        "display": true,
+        "export": true,
+        "redistribution": false
+      },
+      "permission_status": "synthetic_fixture",
+      "settings": {}
+    },
+    {
+      "source_id": "470522bb-d154-5b37-91be-ca73a74f744b",
+      "slug": "user_import",
+      "description": "User-provided permitted data",
+      "transport": "import",
+      "enabled_by_default": false,
+      "configuration_state": "requires_manifest",
+      "secret_environment_variables": [],
+      "documentation_url": null,
+      "activation_requirements": [
+        "dataset_scope",
+        "permitted_uses",
+        "retention_policy",
+        "connector_preflight"
+      ],
+      "permissions": {
+        "storage": false,
+        "analysis": false,
+        "model_processing": false,
+        "display": false,
+        "export": false,
+        "redistribution": false
+      },
+      "permission_status": "configure_from_source_terms_or_owner_manifest",
+      "settings": {}
+    },
+    {
+      "source_id": "5c02cf3b-0e0e-5285-9bbd-0d29668710fc",
+      "slug": "sec_edgar",
+      "description": "SEC filing metadata and XBRL",
+      "transport": "poll",
+      "enabled_by_default": false,
+      "configuration_state": "requires_configuration",
+      "secret_environment_variables": [
+        "AEGIS_SEC_USER_AGENT"
+      ],
+      "documentation_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "activation_requirements": [
+        "dataset_scope",
+        "permitted_uses",
+        "retention_policy",
+        "connector_preflight"
+      ],
+      "permissions": {
+        "storage": false,
+        "analysis": false,
+        "model_processing": false,
+        "display": false,
+        "export": false,
+        "redistribution": false
+      },
+      "permission_status": "configure_from_source_terms_or_owner_manifest",
+      "settings": {
+        "requests_per_second": 2,
+        "poll_interval_seconds": 300,
+        "cik_allowlist": []
+      }
+    },
+    {
+      "source_id": "81ed401d-3352-5c9a-8969-6cf50a399012",
+      "slug": "fred_alfred",
+      "description": "Configured macro series and vintages",
+      "transport": "poll",
+      "enabled_by_default": false,
+      "configuration_state": "requires_configuration",
+      "secret_environment_variables": [
+        "AEGIS_FRED_API_KEY"
+      ],
+      "documentation_url": "https://fred.stlouisfed.org/docs/api/fred/",
+      "activation_requirements": [
+        "dataset_scope",
+        "permitted_uses",
+        "retention_policy",
+        "connector_preflight"
+      ],
+      "permissions": {
+        "storage": false,
+        "analysis": false,
+        "model_processing": false,
+        "display": false,
+        "export": false,
+        "redistribution": false
+      },
+      "permission_status": "configure_from_source_terms_or_owner_manifest",
+      "settings": {
+        "series_ids": [],
+        "historical_vintages": true,
+        "poll_interval_seconds": 3600
+      }
+    },
+    {
+      "source_id": "46461059-5112-55ec-a712-4c0934c562fe",
+      "slug": "ecb_sdmx",
+      "description": "Configured reference FX and macro series",
+      "transport": "poll",
+      "enabled_by_default": false,
+      "configuration_state": "requires_configuration",
+      "secret_environment_variables": [],
+      "documentation_url": "https://data.ecb.europa.eu/help/api/overview",
+      "activation_requirements": [
+        "dataset_scope",
+        "permitted_uses",
+        "retention_policy",
+        "connector_preflight"
+      ],
+      "permissions": {
+        "storage": false,
+        "analysis": false,
+        "model_processing": false,
+        "display": false,
+        "export": false,
+        "redistribution": false
+      },
+      "permission_status": "configure_from_source_terms_or_owner_manifest",
+      "settings": {
+        "series_keys": [],
+        "poll_interval_seconds": 3600,
+        "latency_class": "reference_release"
+      }
+    },
+    {
+      "source_id": "81bf556d-8a83-5dd7-9d29-f1b393ac0440",
+      "slug": "coinbase_market",
+      "description": "Configured public spot market stream",
+      "transport": "stream",
+      "enabled_by_default": false,
+      "configuration_state": "requires_configuration",
+      "secret_environment_variables": [],
+      "documentation_url": "https://docs.cdp.coinbase.com/exchange/websocket-feed/overview",
+      "activation_requirements": [
+        "dataset_scope",
+        "permitted_uses",
+        "retention_policy",
+        "connector_preflight"
+      ],
+      "permissions": {
+        "storage": false,
+        "analysis": false,
+        "model_processing": false,
+        "display": false,
+        "export": false,
+        "redistribution": false
+      },
+      "permission_status": "configure_from_source_terms_or_owner_manifest",
+      "settings": {
+        "websocket_url": "wss://ws-feed.exchange.coinbase.com",
+        "product_ids": [],
+        "channels": [
+          "heartbeat",
+          "matches"
+        ],
+        "verify_channel_contract_before_activation": true
+      }
+    },
+    {
+      "source_id": "ee25278c-fb55-5761-a9a7-4e8c66818cee",
+      "slug": "permitted_rss",
+      "description": "Configured news and release metadata",
+      "transport": "poll",
+      "enabled_by_default": false,
+      "configuration_state": "requires_configuration",
+      "secret_environment_variables": [],
+      "documentation_url": null,
+      "activation_requirements": [
+        "dataset_scope",
+        "permitted_uses",
+        "retention_policy",
+        "connector_preflight"
+      ],
+      "permissions": {
+        "storage": false,
+        "analysis": false,
+        "model_processing": false,
+        "display": false,
+        "export": false,
+        "redistribution": false
+      },
+      "permission_status": "configure_from_source_terms_or_owner_manifest",
+      "settings": {
+        "feed_urls": [],
+        "poll_interval_seconds": 900,
+        "content_policy": "metadata_until_fulltext_permission_configured"
+      }
+    },
+    {
+      "source_id": "30ec42d8-b7a2-4c55-99ba-caad3795504f",
+      "slug": "alpaca_us_equities",
+      "description": "US equities market data for TD0",
+      "transport": "stream",
+      "enabled_by_default": false,
+      "configuration_state": "requires_configuration",
+      "secret_environment_variables": [
+        "APCA_API_KEY_ID",
+        "APCA_API_SECRET_KEY"
+      ],
+      "documentation_url": "https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data",
+      "activation_requirements": [
+        "dataset_scope",
+        "permitted_uses",
+        "retention_policy",
+        "connector_preflight"
+      ],
+      "permissions": {
+        "storage": false,
+        "analysis": false,
+        "model_processing": false,
+        "display": false,
+        "export": false,
+        "redistribution": false
+      },
+      "permission_status": "configure_from_source_terms_or_owner_manifest",
+      "settings": {
+        "operational_feed": "sip",
+        "development_feed": "iex",
+        "websocket_base": "wss://stream.data.alpaca.markets/v2/",
+        "required_channels": [
+          "quotes",
+          "trades",
+          "statuses"
+        ],
+        "max_quote_age_ms": 2000,
+        "fallback": false,
+        "broker_profile": "paper"
+      }
+    }
+  ]
+}

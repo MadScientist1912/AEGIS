@@ -1,0 +1,26 @@
+{
+  "data_mode": "synthetic",
+  "units": "basis_points_of_fixed_test_NAV",
+  "prior_good": 0.5,
+  "good_return": 100,
+  "bad_return": -100,
+  "cash_return": 0,
+  "trade_cost": 2,
+  "signal_accuracy": 0.8,
+  "query_delay": 0,
+  "risk_penalty": 0,
+  "expected_before_query": 0,
+  "expected_after_query_before_research_cost": 29,
+  "cases": [
+    {
+      "query_cost": 10,
+      "expected_evidence_value": 19,
+      "expected_action": "investigate"
+    },
+    {
+      "query_cost": 30,
+      "expected_evidence_value": -1,
+      "expected_action": "maintain_cash"
+    }
+  ]
+}

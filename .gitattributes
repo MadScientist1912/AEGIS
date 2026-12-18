@@ -1,0 +1,4 @@
+* text=auto
+
+# AEGIS verifies the SHA-256 of these sample documents before importing them.
+examples/aster_*.txt text eol=lf

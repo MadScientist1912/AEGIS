@@ -1,0 +1,988 @@
+{
+  "schema_version": "1.0",
+  "release_scope": [
+    "IN0",
+    "TD0",
+    "WF1",
+    "FM1",
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7"
+  ],
+  "milestones": [
+    {
+      "id": "IN0",
+      "title": "Institutional private runtime",
+      "status": "specified",
+      "depends_on": [],
+      "acceptance_ids": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "HW01",
+        "CM01",
+        "CM02",
+        "CM03",
+        "CM04"
+      ],
+      "tasks": [
+        {
+          "id": "IN0-01",
+          "title": "Offline deployment",
+          "depends_on_tasks": [],
+          "status": "specified",
+          "acceptance_ids": [
+            "I01",
+            "HW01"
+          ]
+        },
+        {
+          "id": "IN0-02",
+          "title": "Local model reasoning",
+          "depends_on_tasks": [
+            "IN0-01"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I02"
+          ]
+        },
+        {
+          "id": "IN0-03",
+          "title": "Desk separation and revocation",
+          "depends_on_tasks": [
+            "IN0-02"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I03"
+          ]
+        },
+        {
+          "id": "IN0-04",
+          "title": "Offline lifecycle",
+          "depends_on_tasks": [
+            "IN0-03"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I04"
+          ]
+        },
+        {
+          "id": "IN0-MEM",
+          "title": "Onboard sources and reconcile memory",
+          "status": "specified",
+          "depends_on_tasks": [
+            "IN0-01"
+          ],
+          "acceptance_ids": [
+            "CM01",
+            "CM02",
+            "CM03",
+            "CM04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TD0",
+      "title": "Trading algorithm and automated paper execution",
+      "depends_on": [
+        "IN0"
+      ],
+      "status": "specified",
+      "acceptance_ids": [
+        "TR01",
+        "TR02",
+        "TR03",
+        "TR04",
+        "TR05",
+        "TR06",
+        "TR07",
+        "TR08",
+        "TR09",
+        "TR10",
+        "TR11",
+        "TR12",
+        "TR13",
+        "TR14",
+        "TR15",
+        "TR16",
+        "TR17",
+        "I05"
+      ],
+      "tasks": [
+        {
+          "id": "TD0-01",
+          "title": "Build live quote capture, decision clock, mode and health contracts",
+          "status": "specified",
+          "depends_on_tasks": [
+            "IN0-04"
+          ],
+          "acceptance_ids": [
+            "TR01",
+            "TR02",
+            "TR13",
+            "TR16",
+            "TR17"
+          ]
+        },
+        {
+          "id": "TD0-02",
+          "title": "Implement the trading replay, risk, order state and ledger",
+          "status": "specified",
+          "depends_on_tasks": [
+            "TD0-01"
+          ],
+          "acceptance_ids": [
+            "TR03",
+            "TR04",
+            "TR05",
+            "TR06",
+            "TR07",
+            "TR08"
+          ]
+        },
+        {
+          "id": "TD0-03",
+          "title": "Train and compare forecasts with held-out data",
+          "status": "specified",
+          "depends_on_tasks": [
+            "TD0-01",
+            "TD0-02"
+          ],
+          "acceptance_ids": [
+            "TR09",
+            "TR10"
+          ]
+        },
+        {
+          "id": "TD0-04",
+          "title": "Connect independent market data and broker paper orders",
+          "status": "specified",
+          "depends_on_tasks": [
+            "TD0-02"
+          ],
+          "acceptance_ids": [
+            "TR11",
+            "TR13",
+            "TR15",
+            "TR16",
+            "TR17",
+            "I05"
+          ]
+        },
+        {
+          "id": "TD0-05",
+          "title": "Verify TradingView visibility on matching account",
+          "status": "specified",
+          "depends_on_tasks": [
+            "TD0-04"
+          ],
+          "acceptance_ids": [
+            "TR12"
+          ]
+        },
+        {
+          "id": "TD0-06",
+          "title": "Evaluate prospective operation and live prerequisites",
+          "status": "specified",
+          "depends_on_tasks": [
+            "TD0-03",
+            "TD0-04"
+          ],
+          "acceptance_ids": [
+            "TR14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WF1",
+      "title": "Staff workflows and artifacts",
+      "status": "specified",
+      "depends_on": [
+        "IN0"
+      ],
+      "acceptance_ids": [
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10"
+      ],
+      "tasks": [
+        {
+          "id": "WF1-01",
+          "title": "Cross-format scenario",
+          "depends_on_tasks": [
+            "IN0-04"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I06"
+          ]
+        },
+        {
+          "id": "WF1-02",
+          "title": "Business, legal and quantitative work",
+          "depends_on_tasks": [
+            "WF1-01"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I07"
+          ]
+        },
+        {
+          "id": "WF1-03",
+          "title": "Operational exception",
+          "depends_on_tasks": [
+            "WF1-02"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I08"
+          ]
+        },
+        {
+          "id": "WF1-04",
+          "title": "Internal BI",
+          "depends_on_tasks": [
+            "WF1-03"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I09"
+          ]
+        },
+        {
+          "id": "WF1-05",
+          "title": "Local artwork and charts",
+          "depends_on_tasks": [
+            "WF1-04"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FM1",
+      "title": "Finance model development",
+      "status": "specified",
+      "depends_on": [
+        "IN0"
+      ],
+      "acceptance_ids": [
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "CM05",
+        "CM06"
+      ],
+      "tasks": [
+        {
+          "id": "FM1-01",
+          "title": "Dataset rights and private split",
+          "depends_on_tasks": [
+            "IN0-04"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I11"
+          ]
+        },
+        {
+          "id": "FM1-02",
+          "title": "Weight attribution",
+          "depends_on_tasks": [
+            "FM1-01"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I12"
+          ]
+        },
+        {
+          "id": "FM1-03",
+          "title": "Strategy improvement",
+          "depends_on_tasks": [
+            "FM1-02"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I13"
+          ]
+        },
+        {
+          "id": "FM1-04",
+          "title": "Model release record",
+          "depends_on_tasks": [
+            "FM1-03"
+          ],
+          "status": "specified",
+          "acceptance_ids": [
+            "I14"
+          ]
+        },
+        {
+          "id": "FM1-MEM",
+          "title": "Train on eligible historical, forward and institutional examples",
+          "status": "specified",
+          "depends_on_tasks": [
+            "IN0-MEM",
+            "FM1-01"
+          ],
+          "acceptance_ids": [
+            "CM05",
+            "CM06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M0",
+      "title": "Reproducible foundation",
+      "depends_on": [],
+      "status": "specified",
+      "acceptance_ids": [
+        "T01",
+        "T02"
+      ],
+      "tasks": [
+        {
+          "id": "M0-01",
+          "title": "Inspect repository and hardware",
+          "status": "specified",
+          "depends_on_tasks": [],
+          "acceptance_ids": [
+            "T01",
+            "T02"
+          ]
+        },
+        {
+          "id": "M0-02",
+          "title": "Pin stack and create runnable local setup",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M0-01"
+          ],
+          "acceptance_ids": [
+            "T01",
+            "T02"
+          ]
+        },
+        {
+          "id": "M0-03",
+          "title": "Create migrations health and schema checks",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M0-02"
+          ],
+          "acceptance_ids": [
+            "T01",
+            "T02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Persistent financial memory",
+      "depends_on": [
+        "M0"
+      ],
+      "status": "specified",
+      "acceptance_ids": [
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "tasks": [
+        {
+          "id": "M1-01",
+          "title": "Build source registration and import preview",
+          "status": "specified",
+          "depends_on_tasks": [],
+          "acceptance_ids": [
+            "T03",
+            "T04",
+            "T05",
+            "T06",
+            "T07",
+            "T08",
+            "T09",
+            "T10",
+            "T11"
+          ]
+        },
+        {
+          "id": "M1-02",
+          "title": "Persist captures records and revisions",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M1-01"
+          ],
+          "acceptance_ids": [
+            "T03",
+            "T04",
+            "T05",
+            "T06",
+            "T07",
+            "T08",
+            "T09",
+            "T10",
+            "T11"
+          ]
+        },
+        {
+          "id": "M1-03",
+          "title": "Implement temporal queries and memory timeline",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M1-02"
+          ],
+          "acceptance_ids": [
+            "T03",
+            "T04",
+            "T05",
+            "T06",
+            "T07",
+            "T08",
+            "T09",
+            "T10",
+            "T11"
+          ]
+        },
+        {
+          "id": "M1-04",
+          "title": "Add transactional outbox and restart recovery",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M1-03"
+          ],
+          "acceptance_ids": [
+            "T03",
+            "T04",
+            "T05",
+            "T06",
+            "T07",
+            "T08",
+            "T09",
+            "T10",
+            "T11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Sources and identity",
+      "depends_on": [
+        "M1"
+      ],
+      "status": "specified",
+      "acceptance_ids": [
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "tasks": [
+        {
+          "id": "M2-01",
+          "title": "Build entities instruments listings and calendars",
+          "status": "specified",
+          "depends_on_tasks": [],
+          "acceptance_ids": [
+            "T12",
+            "T13",
+            "T14",
+            "T15"
+          ]
+        },
+        {
+          "id": "M2-02",
+          "title": "Implement SEC and configured live stream",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M2-01"
+          ],
+          "acceptance_ids": [
+            "T12",
+            "T13",
+            "T14",
+            "T15"
+          ]
+        },
+        {
+          "id": "M2-03",
+          "title": "Implement macro and reference adapters",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M2-02"
+          ],
+          "acceptance_ids": [
+            "T12",
+            "T13",
+            "T14",
+            "T15"
+          ]
+        },
+        {
+          "id": "M2-04",
+          "title": "Add source health rate limiting and gap repair",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M2-03"
+          ],
+          "acceptance_ids": [
+            "T12",
+            "T13",
+            "T14",
+            "T15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Grounded investigations",
+      "depends_on": [
+        "M2"
+      ],
+      "status": "specified",
+      "acceptance_ids": [
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21"
+      ],
+      "tasks": [
+        {
+          "id": "M3-01",
+          "title": "Extract document evidence and build retrieval",
+          "status": "specified",
+          "depends_on_tasks": [],
+          "acceptance_ids": [
+            "T16",
+            "T17",
+            "T18",
+            "T19",
+            "T20",
+            "T21"
+          ]
+        },
+        {
+          "id": "M3-02",
+          "title": "Add numerical tools and model adapters",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M3-01"
+          ],
+          "acceptance_ids": [
+            "T16",
+            "T17",
+            "T18",
+            "T19",
+            "T20",
+            "T21"
+          ]
+        },
+        {
+          "id": "M3-03",
+          "title": "Persist investigations and render citation panels",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M3-02"
+          ],
+          "acceptance_ids": [
+            "T16",
+            "T17",
+            "T18",
+            "T19",
+            "T20",
+            "T21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Connected memory and monitors",
+      "depends_on": [
+        "M3"
+      ],
+      "status": "specified",
+      "acceptance_ids": [
+        "T22",
+        "T23",
+        "T24",
+        "T25"
+      ],
+      "tasks": [
+        {
+          "id": "M4-01",
+          "title": "Implement temporal graph and evidence grouping",
+          "status": "specified",
+          "depends_on_tasks": [],
+          "acceptance_ids": [
+            "T22",
+            "T23",
+            "T24",
+            "T25"
+          ]
+        },
+        {
+          "id": "M4-02",
+          "title": "Propagate corrections and permission changes",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M4-01"
+          ],
+          "acceptance_ids": [
+            "T22",
+            "T23",
+            "T24",
+            "T25"
+          ]
+        },
+        {
+          "id": "M4-03",
+          "title": "Build event map and budgeted monitors",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M4-02"
+          ],
+          "acceptance_ids": [
+            "T22",
+            "T23",
+            "T24",
+            "T25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Research policy",
+      "depends_on": [
+        "M4"
+      ],
+      "status": "specified",
+      "acceptance_ids": [
+        "T26",
+        "T27",
+        "T28"
+      ],
+      "tasks": [
+        {
+          "id": "M5-01",
+          "title": "Implement hypotheses and forecast model registry",
+          "status": "specified",
+          "depends_on_tasks": [],
+          "acceptance_ids": [
+            "T26",
+            "T27",
+            "T28"
+          ]
+        },
+        {
+          "id": "M5-02",
+          "title": "Implement evidence-value baseline and stopping rules",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M5-01"
+          ],
+          "acceptance_ids": [
+            "T26",
+            "T27",
+            "T28"
+          ]
+        },
+        {
+          "id": "M5-03",
+          "title": "Instrument experimental policy comparisons",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M5-02"
+          ],
+          "acceptance_ids": [
+            "T26",
+            "T27",
+            "T28"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "Simulation and paper portfolios",
+      "depends_on": [
+        "M5"
+      ],
+      "status": "specified",
+      "acceptance_ids": [
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39"
+      ],
+      "tasks": [
+        {
+          "id": "M6-01",
+          "title": "Build event-driven simulator and historical experiments",
+          "status": "specified",
+          "depends_on_tasks": [],
+          "acceptance_ids": [
+            "T29",
+            "T30",
+            "T31",
+            "T32",
+            "T33",
+            "T34",
+            "T35",
+            "T36",
+            "T37",
+            "T38",
+            "T39"
+          ]
+        },
+        {
+          "id": "M6-02",
+          "title": "Implement multi-currency accounting and actions",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M6-01"
+          ],
+          "acceptance_ids": [
+            "T29",
+            "T30",
+            "T31",
+            "T32",
+            "T33",
+            "T34",
+            "T35",
+            "T36",
+            "T37",
+            "T38",
+            "T39"
+          ]
+        },
+        {
+          "id": "M6-03",
+          "title": "Implement reservations risk checks and paper promotion",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M6-02"
+          ],
+          "acceptance_ids": [
+            "T29",
+            "T30",
+            "T31",
+            "T32",
+            "T33",
+            "T34",
+            "T35",
+            "T36",
+            "T37",
+            "T38",
+            "T39"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "Evaluation and operations",
+      "depends_on": [
+        "M6"
+      ],
+      "status": "specified",
+      "acceptance_ids": [
+        "T40",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T45",
+        "T49",
+        "T50"
+      ],
+      "tasks": [
+        {
+          "id": "M7-01",
+          "title": "Run answer and research benchmarks",
+          "status": "specified",
+          "depends_on_tasks": [],
+          "acceptance_ids": [
+            "T40",
+            "T41",
+            "T42",
+            "T43",
+            "T44",
+            "T45",
+            "T49",
+            "T50"
+          ]
+        },
+        {
+          "id": "M7-02",
+          "title": "Implement backup retention and rights-aware exports",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M7-01"
+          ],
+          "acceptance_ids": [
+            "T40",
+            "T41",
+            "T42",
+            "T43",
+            "T44",
+            "T45",
+            "T49",
+            "T50"
+          ]
+        },
+        {
+          "id": "M7-03",
+          "title": "Complete operational and interface verification",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M7-02"
+          ],
+          "acceptance_ids": [
+            "T40",
+            "T41",
+            "T42",
+            "T43",
+            "T44",
+            "T45",
+            "T49",
+            "T50"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "title": "Coverage and interaction expansion",
+      "depends_on": [
+        "M7"
+      ],
+      "status": "specified",
+      "acceptance_ids": [
+        "T46",
+        "T47"
+      ],
+      "tasks": [
+        {
+          "id": "M8-01",
+          "title": "Add contract-specific instrument mechanics",
+          "status": "specified",
+          "depends_on_tasks": [],
+          "acceptance_ids": [
+            "T46",
+            "T47"
+          ]
+        },
+        {
+          "id": "M8-02",
+          "title": "Extend source regions multimodal content and voice",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M8-01"
+          ],
+          "acceptance_ids": [
+            "T46",
+            "T47"
+          ]
+        },
+        {
+          "id": "M8-03",
+          "title": "Implement selected intranet collaboration profile",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M8-02"
+          ],
+          "acceptance_ids": [
+            "T46",
+            "T47"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M9",
+      "title": "Authorized broker execution",
+      "depends_on": [
+        "M7"
+      ],
+      "status": "specified",
+      "acceptance_ids": [
+        "T48"
+      ],
+      "tasks": [
+        {
+          "id": "M9-01",
+          "title": "Record selected broker account and explicit mandate",
+          "status": "specified",
+          "depends_on_tasks": [],
+          "acceptance_ids": [
+            "T48"
+          ]
+        },
+        {
+          "id": "M9-02",
+          "title": "Implement sandbox lifecycle and reconciliation",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M9-01"
+          ],
+          "acceptance_ids": [
+            "T48"
+          ]
+        },
+        {
+          "id": "M9-03",
+          "title": "Validate execution scope and authorized activation",
+          "status": "specified",
+          "depends_on_tasks": [
+            "M9-02"
+          ],
+          "acceptance_ids": [
+            "T48"
+          ]
+        }
+      ]
+    }
+  ],
+  "first_delivery": "IN0",
+  "first_business_workflow": "TD0"
+}

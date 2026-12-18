@@ -1,0 +1,38 @@
+{
+  "workspace_id": "741e2023-6ae6-5d81-ac12-5de0525fb5e9",
+  "data_mode": "synthetic",
+  "entities": [
+    {
+      "entity_id": "a22626f2-aea7-5c82-a3d9-9c83a6ea9665",
+      "name": "Aster Example Ltd",
+      "entity_type": "Organization",
+      "fictional": true
+    }
+  ],
+  "instruments": [
+    {
+      "instrument_id": "3854d804-b093-50c2-b7c4-7ccbbf10a73f",
+      "issuer_id": "a22626f2-aea7-5c82-a3d9-9c83a6ea9665",
+      "symbol": "ASTER_FIXTURE",
+      "asset_class": "equity",
+      "venue": "SYNTHETIC",
+      "currency": "USD",
+      "timezone": "UTC"
+    }
+  ],
+  "entitlements": [
+    {
+      "entitlement_id": "7f9a2466-8b3e-5dc4-b2d5-cea58481a313",
+      "source_id": "128e2f5d-9761-5e97-b22a-1b78e9a4c642",
+      "rights_status": "synthetic_fixture",
+      "allowed_uses": [
+        "storage",
+        "analysis",
+        "model_processing",
+        "display",
+        "export"
+      ],
+      "expires_at": null
+    }
+  ]
+}

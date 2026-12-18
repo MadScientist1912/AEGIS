@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 148" role="img" aria-label="AEGIS">
+  <defs>
+    <radialGradient id="royal" cx=".32" cy=".18" r=".92">
+      <stop stop-color="#3156bf"/><stop offset=".48" stop-color="#2345aa"/><stop offset="1" stop-color="#142c7f"/>
+    </radialGradient>
+    <linearGradient id="face" x1=".02" y1=".98" x2=".95" y2=".05">
+      <stop stop-color="#7f91ab"/><stop offset=".24" stop-color="#e2e6ec"/>
+      <stop offset=".45" stop-color="#fffdf6"/><stop offset=".70" stop-color="#b2bdce"/><stop offset="1" stop-color="#f2f2ed"/>
+    </linearGradient>
+    <linearGradient id="facet" x1=".08" y1=".95" x2=".95" y2="0">
+      <stop stop-color="#556784"/><stop offset=".40" stop-color="#9faec5"/><stop offset=".65" stop-color="#e2e6ed"/><stop offset="1" stop-color="#93a3bd"/>
+    </linearGradient>
+    <g id="hallmark">
+      <!-- Two chisel-cut uprights share a ridge. The floating crossbar echoes the rising bar of the wordmark. -->
+      <path d="M5 117 60 9 72 2 26 108Z" fill="url(#face)"/>
+      <path d="m5 117 21-9L72 2 33 114Z" fill="url(#facet)"/>
+      <path d="m72 2 51 114-20-8-39-87Z" fill="url(#face)"/>
+      <path d="m64 21 39 87 20 8-30-2-34-80Z" fill="url(#facet)"/>
+      <path d="m37 90 54-23-7 13-53 22Z" fill="url(#face)"/>
+      <path d="m31 102 53-22 7-13-5 18-52 21Z" fill="url(#facet)"/>
+      <path d="m6 116 54-106 11-7M65 21l38 86m-65-17 51-22" fill="none" stroke="#fffdfa" opacity=".8" stroke-width=".8"/>
+    </g>
+  </defs>
+  <rect width="148" height="148" rx="16" fill="url(#royal)"/>
+  <use href="#hallmark" transform="translate(10 14)"/>
+</svg>

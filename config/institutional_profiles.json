@@ -1,0 +1,25 @@
+{
+  "version": "4.0",
+  "model_execution": "local_only",
+  "external_model_fallback": false,
+  "core_public_egress": false,
+  "tenant_data_export_default": "deny",
+  "customer_training_default": "deny",
+  "profiles": {
+    "fixture": {
+      "market_source": "synthetic",
+      "orders": "local_simulator"
+    },
+    "restricted_intranet": {
+      "market_source": "approved_internal_relay",
+      "orders": "mandated_internal_oms_paper",
+      "gateway_allowlists_required": true
+    },
+    "disconnected": {
+      "market_source": "signed_snapshot_with_cutoff",
+      "orders": "local_simulator",
+      "external_gateway": false
+    }
+  },
+  "status": "Design contract; enforce with network, identity and application controls and verify at runtime."
+}

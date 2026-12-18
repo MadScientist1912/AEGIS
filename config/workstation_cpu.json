@@ -1,0 +1,16 @@
+{
+  "role": "single_user_development",
+  "system_ram_gb_reported": 32,
+  "drive_capacity_tb_reported": 1,
+  "graphics": "Intel integrated",
+  "cpu_model": null,
+  "available_storage_gb": null,
+  "server_bind": "127.0.0.1",
+  "gpu_layers": 0,
+  "context_tokens": 4096,
+  "parallel_requests": 1,
+  "primary_weights": "Qwen3-4B-Q4_K_M.gguf",
+  "optional_comparator": "Qwen3-8B-Q4_K_M.gguf",
+  "target_execution": "paper",
+  "model_path_must_be_local": true
+}

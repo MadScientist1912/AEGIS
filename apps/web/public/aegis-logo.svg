@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 236" role="img" aria-labelledby="name desc">
+  <title id="name">AEGIS</title>
+  <desc id="desc">A faceted platinum hallmark and engraved AEGIS capitals on royal-blue enamel.</desc>
+  <view id="wordmark" viewBox="212 45 476 146"/>
+  <defs>
+    <radialGradient id="royal" cx=".32" cy=".18" r=".92">
+      <stop stop-color="#3156bf"/><stop offset=".48" stop-color="#2345aa"/><stop offset="1" stop-color="#142c7f"/>
+    </radialGradient>
+    <linearGradient id="face" x1=".02" y1=".98" x2=".95" y2=".05">
+      <stop stop-color="#7f91ab"/><stop offset=".24" stop-color="#e2e6ec"/>
+      <stop offset=".45" stop-color="#fffdf6"/><stop offset=".70" stop-color="#b2bdce"/><stop offset="1" stop-color="#f2f2ed"/>
+    </linearGradient>
+    <linearGradient id="facet" x1=".08" y1=".95" x2=".95" y2="0">
+      <stop stop-color="#556784"/><stop offset=".40" stop-color="#9faec5"/><stop offset=".65" stop-color="#e2e6ed"/><stop offset="1" stop-color="#93a3bd"/>
+    </linearGradient>
+    <linearGradient id="letter-silver" x1="0" y1=".16" x2=".96" y2=".80">
+      <stop stop-color="#fdfff9"/><stop offset=".20" stop-color="#cbd3df"/>
+      <stop offset=".36" stop-color="#fcf9ee"/><stop offset=".54" stop-color="#ced4dd"/>
+      <stop offset=".71" stop-color="#f1eee9"/><stop offset="1" stop-color="#c2cedf"/>
+    </linearGradient>
+    <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="196" y1="52" x2="196" y2="184">
+      <stop stop-color="#d2dbf0" stop-opacity="0"/><stop offset=".5" stop-color="#dee7f8" stop-opacity=".43"/><stop offset="1" stop-color="#d2dbf0" stop-opacity="0"/>
+    </linearGradient>
+    <g id="hallmark">
+      <!-- Two chisel-cut uprights share a ridge. The floating crossbar echoes the rising bar of the wordmark. -->
+      <path d="M5 117 60 9 72 2 26 108Z" fill="url(#face)"/>
+      <path d="m5 117 21-9L72 2 33 114Z" fill="url(#facet)"/>
+      <path d="m72 2 51 114-20-8-39-87Z" fill="url(#face)"/>
+      <path d="m64 21 39 87 20 8-30-2-34-80Z" fill="url(#facet)"/>
+      <path d="m37 90 54-23-7 13-53 22Z" fill="url(#face)"/>
+      <path d="m31 102 53-22 7-13-5 18-52 21Z" fill="url(#facet)"/>
+      <path d="m6 116 54-106 11-7M65 21l38 86m-65-17 51-22" fill="none" stroke="#fffdfa" opacity=".8" stroke-width=".8"/>
+    </g>
+    <g id="letters" fill-rule="evenodd" stroke-linejoin="round">
+      <path transform="translate(0)" d="M0 73v-3c6.6-.8 9.5-3.4 12.2-9.7L38.4.7l6.9-2.1 27.4 63.2c2.5 5.5 4.4 7.4 10.2 8.2v3H49.8v-3c7.4-.7 8.9-2.6 6.6-8.3l-4.7-11.6-27.8 4.6-3 7.6c-2.1 5.4-.3 7.1 7.5 7.7v3Zm25.9-26 22.9-3.8-10.6-26Z"/>
+      <path transform="translate(103)" d="M0 0h62l1 17h-2C56 8 53 6 43 6H25v26h13c8 0 10-2 12-9h2v24h-2c-2-7-4-9-12-9H25v29h19c10 0 15-4 20-14h2l-4 20H0v-2l10-4V6L0 2Z"/>
+      <path transform="translate(191)" d="M72.5 4.2 73.6 23h-3.5C66.6 10.6 58.8 4.7 46.7 4.7c-17.8 0-28.1 13.1-28.1 32.8 0 19.4 9.6 31.5 27 31.5 6 0 10.9-1.3 14.8-4.1V50.6c0-6.7-2-8.2-12.5-9.2v-3h36v3c-7.4.9-9.1 2.6-9.1 9.2v15.2C66.4 71.1 56.6 75 44 75 18.2 75 1 60.7 1 38.3 1 15.3 19.3-1.8 45.6-1.8c12.3 0 20.3 2.6 26.9 6Z"/>
+      <path transform="translate(299)" d="M0 0h35v2L25 6v61l10 4v2H0v-2l10-4V6L0 2Z"/>
+      <path transform="translate(358)" d="m50.8 2.5 1.4 17.8H49C45.7 10.5 39.9 4.5 29.9 4.5c-8.5 0-14 4.4-14 11.1 0 7.1 6.5 10.9 17.2 15.5C46.2 36.7 57 41.7 57 55.2 57 67.8 45.4 75 29.9 75c-11.2 0-21.1-2.9-27.2-6l-1.6-19.2h3.5C9.3 62 17.7 68.9 29.1 68.9c9.7 0 15.3-4.5 15.3-11.8 0-7.1-6.4-10.7-17.2-15.3C13.9 36.1 3.3 30.6 3.3 18.3 3.3 6.5 13.8-1.8 30.8-1.8c8.7 0 14.8 2.1 20 4.3Z"/>
+    </g>
+  </defs>
+  <rect width="704" height="236" fill="url(#royal)"/>
+  <use href="#hallmark" transform="translate(38 56)"/>
+  <path d="M196 52v132" stroke="url(#rule)" stroke-width="1"/>
+  <g transform="translate(241 81)">
+    <use href="#letters" transform="translate(.35 1.3)" fill="#122761" stroke="#162f76" stroke-width="1.2"/>
+    <use href="#letters" fill="url(#letter-silver)" stroke="#f3f5f5" stroke-width=".65"/>
+  </g>
+</svg>

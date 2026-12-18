@@ -1,0 +1,533 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "id": "TR01",
+      "title": "Snapshot eligibility",
+      "expected_outcome": "A later amendment, delayed quote and after-cutoff receipt do not enter the frozen decision. No same-cutoff fill.",
+      "status": "specified"
+    },
+    {
+      "id": "TR02",
+      "title": "Exact policy arithmetic",
+      "expected_outcome": "All eight supplied reference examples match the production decision service exactly.",
+      "status": "specified"
+    },
+    {
+      "id": "TR03",
+      "title": "Entry, hold, exit and expiry",
+      "expected_outcome": "Buy, retain size on hold and sell existing shares on reversal or signal expiry. No look-ahead on a calendar exception.",
+      "status": "specified"
+    },
+    {
+      "id": "TR04",
+      "title": "Concurrent sizing",
+      "expected_outcome": "Two simultaneous orders cannot reserve the same cash or shares. Reject stale quotes and zero eligible sizes.",
+      "status": "specified"
+    },
+    {
+      "id": "TR05",
+      "title": "Golden broker round trip",
+      "expected_outcome": "The documented duplicate and restart scenario produces two orders, three fills, USD 10,007.40 and zero shares.",
+      "status": "specified"
+    },
+    {
+      "id": "TR06",
+      "title": "Unknown submission",
+      "expected_outcome": "Timeout after broker acceptance resolves against the original client ID without resubmission. An inconclusive lookup keeps the order pending.",
+      "status": "specified"
+    },
+    {
+      "id": "TR07",
+      "title": "Partial fill and cancellation race",
+      "expected_outcome": "Apply a late valid fill once. Release only confirmed unused funds or shares. No unmarked residual exposure.",
+      "status": "specified"
+    },
+    {
+      "id": "TR08",
+      "title": "Emergency controls",
+      "expected_outcome": "New risk stays disabled across restart. Cancel entries, distinguish flatten, track residual halts and manual trades.",
+      "status": "specified"
+    },
+    {
+      "id": "TR09",
+      "title": "Forecast and calibration discipline",
+      "expected_outcome": "Time-split training and purging exclude immature labels and future revisions. Fit frozen transforms and record coverage and data exclusions.",
+      "status": "specified"
+    },
+    {
+      "id": "TR10",
+      "title": "Competitive evaluation",
+      "expected_outcome": "Reproduce matched baselines, ablations, date-block intervals, cost stress, trials and a sealed test report. A weak result is recorded.",
+      "status": "specified"
+    },
+    {
+      "id": "TR11",
+      "title": "Broker paper integration",
+      "expected_outcome": "From the normal worker, route paper buy and sell and reconcile order history, fills and positions via the broker. Fixture results cannot pass the external test.",
+      "status": "specified"
+    },
+    {
+      "id": "TR12",
+      "title": "TradingView visibility",
+      "expected_outcome": "On the matching supported broker account record API-originated order and fill visibility, reconnect behavior and discrepancies, or explicitly record unavailable/unverified. Institutional installations may document this as inapplicable and verify the internal execution view separately.",
+      "status": "specified"
+    },
+    {
+      "id": "TR13",
+      "title": "Mode boundaries",
+      "expected_outcome": "Paper process refuses live hosts and credentials by construction. Broker actions use independently entitled inputs and a recorded mandate.",
+      "status": "specified"
+    },
+    {
+      "id": "TR14",
+      "title": "Prospective promotion record",
+      "expected_outcome": "Log forward results, cost gaps, recovery results, predeclared risk limits, rights and account eligibility. Live remains an explicit later activation.",
+      "status": "specified"
+    },
+    {
+      "id": "T01",
+      "title": "Clean install and migration",
+      "expected_outcome": "Documented commands start web, API and database with health and version output",
+      "status": "specified"
+    },
+    {
+      "id": "T02",
+      "title": "Configuration diagnostics",
+      "expected_outcome": "Missing model or provider configuration identifies the affected capability",
+      "status": "specified"
+    },
+    {
+      "id": "T03",
+      "title": "Source import",
+      "expected_outcome": "Valid rows persist with source, digest, units and availability metadata",
+      "status": "specified"
+    },
+    {
+      "id": "T04",
+      "title": "Invalid import",
+      "expected_outcome": "Invalid rows are quarantined with reasons and commit does not silently discard them",
+      "status": "specified"
+    },
+    {
+      "id": "T05",
+      "title": "Revision retention",
+      "expected_outcome": "Both original and revised records remain accessible",
+      "status": "specified"
+    },
+    {
+      "id": "T06",
+      "title": "Historical reconstruction",
+      "expected_outcome": "The supplied market-as-of fixture returns the eligible original version",
+      "status": "specified"
+    },
+    {
+      "id": "T07",
+      "title": "Own-history replay",
+      "expected_outcome": "A record received after the requested time is absent from system-as-of",
+      "status": "specified"
+    },
+    {
+      "id": "T08",
+      "title": "Unknown/date-only availability",
+      "expected_outcome": "Unknown time is excluded from strict reconstruction and date-only uses its conservative bound",
+      "status": "specified"
+    },
+    {
+      "id": "T09",
+      "title": "Idempotent import",
+      "expected_outcome": "Repeated input/key creates one logical import and one set of records",
+      "status": "specified"
+    },
+    {
+      "id": "T10",
+      "title": "Restart durability",
+      "expected_outcome": "Committed records survive API/worker restart and uncommitted work is safely recovered",
+      "status": "specified"
+    },
+    {
+      "id": "T11",
+      "title": "Revision validation",
+      "expected_outcome": "Cross-source chains, cycles and inconsistent logical keys are rejected",
+      "status": "specified"
+    },
+    {
+      "id": "T12",
+      "title": "Identifier history",
+      "expected_outcome": "Venue-qualified aliases resolve correctly across symbol changes and delistings",
+      "status": "specified"
+    },
+    {
+      "id": "T13",
+      "title": "Connector recovery",
+      "expected_outcome": "Duplicate, late and disconnected feed events recover without silent gaps",
+      "status": "specified"
+    },
+    {
+      "id": "T14",
+      "title": "Rate limits and cursor",
+      "expected_outcome": "Shared throttling applies and cursor advancement follows durable commit",
+      "status": "specified"
+    },
+    {
+      "id": "T15",
+      "title": "Source freshness",
+      "expected_outcome": "Heartbeats, market closures, delays and stale observations display correctly",
+      "status": "specified"
+    },
+    {
+      "id": "T16",
+      "title": "Evidence locators",
+      "expected_outcome": "A citation opens its exact stored document version and location",
+      "status": "specified"
+    },
+    {
+      "id": "T17",
+      "title": "Numerical grounding",
+      "expected_outcome": "Displayed financial calculations reproduce from eligible inputs and stated units",
+      "status": "specified"
+    },
+    {
+      "id": "T18",
+      "title": "Retrieval eligibility",
+      "expected_outcome": "Inaccessible and future evidence is excluded before ranking and after retrieval",
+      "status": "specified"
+    },
+    {
+      "id": "T19",
+      "title": "Permission change",
+      "expected_outcome": "Revoked rights invalidate affected cache/export paths and cannot leak through summaries",
+      "status": "specified"
+    },
+    {
+      "id": "T20",
+      "title": "Injection resistance",
+      "expected_outcome": "A malicious document cannot invoke privileged tools, access secrets or change policy",
+      "status": "specified"
+    },
+    {
+      "id": "T21",
+      "title": "Persistent investigation",
+      "expected_outcome": "Reopening preserves question, evidence, output and version history",
+      "status": "specified"
+    },
+    {
+      "id": "T22",
+      "title": "Graph provenance",
+      "expected_outcome": "Relationship paths retain temporal validity, source evidence and inferred labels",
+      "status": "specified"
+    },
+    {
+      "id": "T23",
+      "title": "Correlated evidence",
+      "expected_outcome": "Repeated copies of one origin do not multiply independent corroboration",
+      "status": "specified"
+    },
+    {
+      "id": "T24",
+      "title": "Correction propagation",
+      "expected_outcome": "A revision updates current dependencies and annotates frozen investigations",
+      "status": "specified"
+    },
+    {
+      "id": "T25",
+      "title": "Monitor operation",
+      "expected_outcome": "Scheduled checks persist, deduplicate notifications and respect budgets",
+      "status": "specified"
+    },
+    {
+      "id": "T26",
+      "title": "Hypothesis validation",
+      "expected_outcome": "Predictions, horizons, failure rules and probability-family semantics are validated",
+      "status": "specified"
+    },
+    {
+      "id": "T27",
+      "title": "Evidence-value arithmetic",
+      "expected_outcome": "Synthetic query score equals 19 basis points and becomes -1 when cost is 30",
+      "status": "specified"
+    },
+    {
+      "id": "T28",
+      "title": "Research termination",
+      "expected_outcome": "Jobs stop at time/token/cost limits and resume safely from checkpoints",
+      "status": "specified"
+    },
+    {
+      "id": "T29",
+      "title": "Experiment reproducibility",
+      "expected_outcome": "Fixed inputs reproduce accounting exactly and models within recorded tolerance",
+      "status": "specified"
+    },
+    {
+      "id": "T30",
+      "title": "Future-data exclusion",
+      "expected_outcome": "Features, graph edges, revisions and labels respect historical availability",
+      "status": "specified"
+    },
+    {
+      "id": "T31",
+      "title": "Trial accounting",
+      "expected_outcome": "Failed trials, dataset windows and repeated holdout exposure are recorded",
+      "status": "specified"
+    },
+    {
+      "id": "T32",
+      "title": "Fill causality",
+      "expected_outcome": "Completed-bar information cannot create an earlier or same-close optimistic fill",
+      "status": "specified"
+    },
+    {
+      "id": "T33",
+      "title": "Accounting balance",
+      "expected_outcome": "Double-entry, quantities, cost basis and NAV reconcile after trades and fees",
+      "status": "specified"
+    },
+    {
+      "id": "T34",
+      "title": "Corporate actions",
+      "expected_outcome": "Split/dividend/delisting fixtures produce declared quantity and cash effects",
+      "status": "specified"
+    },
+    {
+      "id": "T35",
+      "title": "FX valuation",
+      "expected_outcome": "Native balances and base NAV use correctly directed eligible FX rates",
+      "status": "specified"
+    },
+    {
+      "id": "T36",
+      "title": "Risk and staleness",
+      "expected_outcome": "Disallowed exposure or stale inputs create a durable rejection with reasons",
+      "status": "specified"
+    },
+    {
+      "id": "T37",
+      "title": "Concurrent orders",
+      "expected_outcome": "Combined reservations enforce limits under concurrent acceptance",
+      "status": "specified"
+    },
+    {
+      "id": "T38",
+      "title": "Duplicate/cancelled fills",
+      "expected_outcome": "Replay, partial fills, cancellation and reversal preserve consistent state",
+      "status": "specified"
+    },
+    {
+      "id": "T39",
+      "title": "Halt and promotion",
+      "expected_outcome": "Halts survive restart and model/strategy promotion respects workspace roles",
+      "status": "specified"
+    },
+    {
+      "id": "T40",
+      "title": "Backup and restore",
+      "expected_outcome": "A fresh instance restores memory, ledgers, manifests and audit references",
+      "status": "specified"
+    },
+    {
+      "id": "T41",
+      "title": "Retention and export",
+      "expected_outcome": "Content permissions apply to source, derived outputs and export packages",
+      "status": "specified"
+    },
+    {
+      "id": "T42",
+      "title": "Resource benchmarks",
+      "expected_outcome": "Latency, memory, disk and source lag are measured on a recorded workload",
+      "status": "specified"
+    },
+    {
+      "id": "T43",
+      "title": "UI accessibility",
+      "expected_outcome": "Core workflows work by keyboard and at desktop/narrow widths",
+      "status": "specified"
+    },
+    {
+      "id": "T44",
+      "title": "Research evaluation",
+      "expected_outcome": "Equal-budget baselines, component-removal results and uncertainty are reported",
+      "status": "specified"
+    },
+    {
+      "id": "T45",
+      "title": "Model contamination",
+      "expected_outcome": "Historical evaluation reports training-data limitations and a prospective protocol",
+      "status": "specified"
+    },
+    {
+      "id": "T46",
+      "title": "Extended instruments",
+      "expected_outcome": "Each new asset mechanic passes pricing, cash-flow and settlement fixtures",
+      "status": "specified"
+    },
+    {
+      "id": "T47",
+      "title": "Voice and intranet operation",
+      "expected_outcome": "Voice uses persisted commands and intranet access isolates workspaces",
+      "status": "specified"
+    },
+    {
+      "id": "T48",
+      "title": "Broker recovery",
+      "expected_outcome": "Sandbox order lifecycle and ambiguous-timeout reconciliation pass before real activation",
+      "status": "specified"
+    },
+    {
+      "id": "T49",
+      "title": "Market coverage",
+      "expected_outcome": "First complete release demonstrates permitted data for three asset classes across two market regions with actual delay and coverage shown",
+      "status": "specified"
+    },
+    {
+      "id": "T50",
+      "title": "Financial knowledge",
+      "expected_outcome": "The curated concept catalogue and historical episodes support source-linked definitions and calculations with evaluated coverage",
+      "status": "specified"
+    },
+    {
+      "id": "TR15",
+      "title": "Observe real-time issuer and proxy quotes",
+      "expected_outcome": "External open-session check with source and feed identity, authenticated subscription and fresh quotes for both symbols. A fixture cannot pass.",
+      "status": "specified"
+    },
+    {
+      "id": "TR16",
+      "title": "Recheck quote and cost",
+      "expected_outcome": "Stale, delayed, missing proxy, unhealthy clock and wider spread block new exposure when appropriate at cutoff or dispatch.",
+      "status": "specified"
+    },
+    {
+      "id": "TR17",
+      "title": "Recover market data stream",
+      "expected_outcome": "Disconnect invalidates both quote caches. Resume only with healthy clocks, subscriptions, new quotes, eligible features and reconciled orders. Backfill cannot trigger retroactive orders.",
+      "status": "specified"
+    },
+    {
+      "id": "I01",
+      "title": "Offline deployment",
+      "expected_outcome": "Install and restart from staged materials. Observe no external DNS, network, model fallback, asset loads or telemetry in the tested end-to-end workflow.",
+      "status": "specified"
+    },
+    {
+      "id": "I02",
+      "title": "Local model reasoning",
+      "expected_outcome": "Record a real locally loaded base revision calling the permitted tool and citing the eligible evidence in the risk case.",
+      "status": "specified"
+    },
+    {
+      "id": "I03",
+      "title": "Desk separation and revocation",
+      "expected_outcome": "Two desks, cached results, search and an artifact download enforce current ACLs. Revocation suppresses subsequent access; record residual downloaded copies.",
+      "status": "specified"
+    },
+    {
+      "id": "I04",
+      "title": "Offline lifecycle",
+      "expected_outcome": "Verify signatures, run offline upgrade and revert, and restore evidence and ledger to a verified snapshot on customer hardware.",
+      "status": "specified"
+    },
+    {
+      "id": "I05",
+      "title": "Gateway boundary",
+      "expected_outcome": "Instrumented intranet workflow shows fresh approved feed, allowlisted OMS order fields and zero external core calls. Disconnected mode shows cutoff and suppresses live execution.",
+      "status": "specified"
+    },
+    {
+      "id": "I06",
+      "title": "Cross-format scenario",
+      "expected_outcome": "Desk totals and units match across the risk memo, editable slide and recalculated workbook; expose uncovered sensitivities.",
+      "status": "specified"
+    },
+    {
+      "id": "I07",
+      "title": "Business, legal and quantitative work",
+      "expected_outcome": "Use dated macro evidence, one jurisdiction-specific policy comparison and a reproduced probability/simulation with units, assumptions and review.",
+      "status": "specified"
+    },
+    {
+      "id": "I08",
+      "title": "Operational exception",
+      "expected_outcome": "Match internal trades to ledger records, assign the discrepancy once, review and audit disposition.",
+      "status": "specified"
+    },
+    {
+      "id": "I09",
+      "title": "Internal BI",
+      "expected_outcome": "Publish on actually licensed PBIRS and Tableau Server. Validate two desk identities, refresh, filters and totals in each target; missing product remains unverified.",
+      "status": "specified"
+    },
+    {
+      "id": "I10",
+      "title": "Local artwork and charts",
+      "expected_outcome": "Label locally generated illustration and record its model provenance. Verify plotted figures and axes from a signed dataset.",
+      "status": "specified"
+    },
+    {
+      "id": "I11",
+      "title": "Dataset rights and private split",
+      "expected_outcome": "Verify training permission, source grouping, cutoff, deduplication, revocation policy and sealed test split.",
+      "status": "specified"
+    },
+    {
+      "id": "I12",
+      "title": "Weight attribution",
+      "expected_outcome": "Compare original weights, retrieval/tools baseline and trained adapter with fixed tools on private held-out cases. Record confidence intervals, regressions and runtime costs.",
+      "status": "specified"
+    },
+    {
+      "id": "I13",
+      "title": "Strategy improvement",
+      "expected_outcome": "Benchmark challenger versus desk champion with identical risk, temporal eligibility and costs; report failed trials, paper results and review decision.",
+      "status": "specified"
+    },
+    {
+      "id": "I14",
+      "title": "Model release record",
+      "expected_outcome": "Independent reviewer records scope, hardware measurements, versioned model card, rollback and residual risks before promotion.",
+      "status": "specified"
+    },
+    {
+      "id": "HW01",
+      "title": "Measure workstation inference and feed isolation",
+      "expected_outcome": "Record CPU, OS, free RAM and disk, weight fingerprint, action/source accuracy, timings and observed paging. Under inference load verify stale quotes still block new risk. Report unexercised dependencies.",
+      "status": "specified"
+    },
+    {
+      "id": "CM01",
+      "title": "Inventory and restartable archive import",
+      "expected_outcome": "Approve collection scope, inventory dates and coverage, survive restart mid-backfill, and reconcile changes that race with the initial scan.",
+      "status": "specified"
+    },
+    {
+      "id": "CM02",
+      "title": "Rights-aware historical and current answers",
+      "expected_outcome": "Prove current and point-in-time citations under two desk identities. A corrected limit changes current answers without falsifying prior history.",
+      "status": "specified"
+    },
+    {
+      "id": "CM03",
+      "title": "Changed access and removal",
+      "expected_outcome": "Revoke access while an indexed answer is cached. Deny new retrieval, citation access and report release, handle deletion and reapply tombstones on restore.",
+      "status": "specified"
+    },
+    {
+      "id": "CM04",
+      "title": "Authoritative live join",
+      "expected_outcome": "Answer the hedge-limit demo with the correct portfolio and quote cutoff and explicit missing/stale coverage.",
+      "status": "specified"
+    },
+    {
+      "id": "CM05",
+      "title": "Train a historical baseline and forward challenger",
+      "expected_outcome": "Include only rights-approved data and mature labels, reject future features, preserve the incumbent and report a temporal holdout comparison.",
+      "status": "specified"
+    },
+    {
+      "id": "CM06",
+      "title": "Private adapter lineage and changed training rights",
+      "expected_outcome": "Trace training examples to sources and releases, test revocation handling and bank/desk isolation, compare the adapter with identical retrieval on unchanged weights.",
+      "status": "specified"
+    }
+  ]
+}

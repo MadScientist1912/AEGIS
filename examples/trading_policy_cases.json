@@ -1,0 +1,10 @@
+[
+ {"name":"favourable net edge","input":[0,32,10,4,4,0],"expected":["0","14","BUY"]},
+ {"name":"cost consumes forecast","input":[0,15,8,4,4,0],"expected":["0","-1","STAY_FLAT"]},
+ {"name":"hold avoids unnecessary turn","input":[1,11,10,4,4,0],"expected":["-4","-3","HOLD"]},
+ {"name":"adverse new evidence","input":[1,-9,8,4,4,0],"expected":["-4","-21","SELL"]},
+ {"name":"entry tie","input":[0,18,10,4,4,0],"expected":["0","0","STAY_FLAT"]},
+ {"name":"exit tie","input":[1,8,8,4,4,0],"expected":["-4","-4","HOLD"]},
+ {"name":"margin equality","input":[0,13,5,2,2,4],"expected":["0","4","STAY_FLAT"]},
+ {"name":"fractional cost units","input":[0,"15.50","6.50","3.25","3.25","2.00"],"expected":["0.00","2.50","BUY"]}
+]

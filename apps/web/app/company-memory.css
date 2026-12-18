@@ -1,0 +1,49 @@
+.cm-workspace { display: grid; gap: 16px; min-width: 0; }
+.cm-workspace > *, .cm-pair > * { min-width: 0; }
+.cm-controls, .cm-section, .cm-operator { padding: 22px 24px; }
+.cm-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 24px; background: linear-gradient(110deg, var(--panel-raised), var(--panel)); }
+.cm-controls > div { margin-right: auto; }
+.cm-kicker { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-size: 12px; font-weight: 600; }
+.cm-controls label, .cm-limits small { display: grid; gap: 7px; color: var(--muted); font-size: 12px; }
+.cm-desks, .cm-counts, .cm-actions, .cm-cites { display: flex; flex-wrap: wrap; gap: 8px; }
+.cm-desks { gap: 2px; padding: 3px; margin-top: 10px; width: fit-content; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; }
+.cm-desks button { padding: 7px 12px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); }
+.cm-desks button[aria-pressed="true"] { background: var(--panel-raised); color: var(--text); box-shadow: inset 0 -2px var(--blue); }
+.cm-operator summary, .cm-section header, .cm-saved { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cm-workspace summary { cursor: pointer; color: var(--blue); font-size: 13px; }
+.cm-operator summary span, .cm-notice, .cm-saved button, .cm-saved a { display: inline-flex; align-items: center; gap: 8px; }
+.cm-operator summary span { color: var(--text); font-weight: 600; }
+.cm-operator summary small { color: var(--muted); }
+.cm-operator p, .cm-section p { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 12px 0; }
+.cm-counts { margin: 14px 0; gap: 8px 20px; font-size: 12px; color: var(--muted); }
+.cm-counts b, .cm-section p b { color: var(--text); }
+.cm-section h2 { margin: 7px 0; line-height: 1.35; font-size: 20px; }
+.cm-section h2 + input { width: 100%; margin: 10px 0; }
+.cm-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 18px 0; border-block: 1px solid var(--line); }
+.cm-limits > div { padding: 16px 8px 16px 0; }
+.cm-limits > div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.cm-limits strong { display: block; font-size: clamp(20px, 2.4vw, 32px); font-variant-numeric: tabular-nums; font-weight: 550; margin: 6px 0; }
+.cm-limits em { color: var(--muted); font-size: 13px; font-style: normal; }
+.cm-limits button, .cm-saved button, .cm-cites button { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; padding: 4px 0; color: var(--blue); font-size: 12px; text-align: left; }
+.cm-table { width: 100%; overflow-x: auto; margin: 8px 0 16px; }
+.cm-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cm-table th, .cm-table td { padding: 11px 12px 11px 0; text-align: left; white-space: nowrap; }
+.cm-table td small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+.cm-finding { font-size: 12px; }
+.cm-finding.within_limit, .cm-notice { color: var(--green); }
+.cm-finding.over_limit { color: var(--red); }
+.cm-finding.stale_mark, .cm-finding.missing_mark { color: var(--amber); }
+.cm-cites { flex-direction: column; align-items: start; margin-top: 10px; }
+.cm-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cm-list button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); text-align: left; background: transparent; }
+.cm-list button small { display: block; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+.cm-saved { border-top: 1px solid var(--line); padding-block: 10px; }
+.cm-saved a { color: var(--blue); font-size: 12px; }
+.cm-section pre, .cm-section code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; max-height: 280px; overflow-y: auto; background: var(--bg); font-size: 12px; }
+@media (max-width: 850px) { .cm-pair { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .cm-controls, .cm-section, .cm-operator { padding: 16px; }
+  .cm-controls { align-items: stretch; flex-direction: column; }
+  .cm-controls input, .cm-controls select { min-width: 0; width: 100%; }
+  .cm-section h2 { font-size: 18px; }
+}

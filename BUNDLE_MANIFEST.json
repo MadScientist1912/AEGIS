@@ -1,0 +1,271 @@
+{
+  "pack_version": "4.2",
+  "created_on": "2026-12-06",
+  "artifact_type": "implementation_specification",
+  "application_implementation_status": "Specification and local synthetic references; private intranet integrations, trained language adapter and institutional deployment pending.",
+  "source_documents": [
+    {
+      "filename": "AEGIS_2_0_PRD_v2_0.docx",
+      "sha256": "b46145fdb4aaff348974662f5c96ff83315ac2a5500833e8940a45f32d13bbb5"
+    },
+    {
+      "filename": "AEGIS_2_0_SAD_v1_0.docx",
+      "sha256": "82dd77c2ca8b49fc71532a9dc9bee3f53caafb48a50cbfc57d9a670ced2192fe"
+    }
+  ],
+  "validation": {
+    "acceptance_cases_mapped": 88,
+    "milestone_count": 14,
+    "implementation_task_count": 53,
+    "relative_links_checked": 64,
+    "offline_trading_policy_cases_passed": 8,
+    "scope": "Pack consistency and offline references; no real bank sources, live training pipeline or language model training exercised.",
+    "offline_quote_probe_checks_passed": 7,
+    "synthetic_office_outputs_reconciled": 3,
+    "workstation_harness_checks_mock_and_digest": 5,
+    "workstation_inference_run": false,
+    "synthetic_company_memory_and_candidate_fit": "passed"
+  },
+  "files_excluding_manifest": [
+    {
+      "path": ".env.example",
+      "size_bytes": 746,
+      "sha256": "540694792ecd3c96d455dfe315a53c94fccf120ebf03b69155e516926a2e62c2"
+    },
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 4178,
+      "sha256": "09dbdfd4e72f49301642f0cdb0f63d7245017ba32564794bb80597713c3221d6"
+    },
+    {
+      "path": "CODEX_START_PROMPT.md",
+      "size_bytes": 4045,
+      "sha256": "e7463c97e7867178bf74668935f9f9090917e7882148e730547c8029eaa6cc24"
+    },
+    {
+      "path": "START_HERE.md",
+      "size_bytes": 5086,
+      "sha256": "67eb9c585d6b541ca06e3d51f114322f5430adf76c14c1ccdf1eeb615141fba2"
+    },
+    {
+      "path": "config/institutional_profiles.json",
+      "size_bytes": 754,
+      "sha256": "8427a8dc75b3a3b01e27096c27353d9d50604e9f5009a867b9be43128ec4482e"
+    },
+    {
+      "path": "config/source_registry.json",
+      "size_bytes": 7889,
+      "sha256": "a8113fcb956d23867e6913110de242a06832dd8ff8b9b558b2a76ac03b88b492"
+    },
+    {
+      "path": "config/workstation_cpu.json",
+      "size_bytes": 456,
+      "sha256": "b89a8a015081b2e838f07b298577afb21a7c3804b642fcae9898982dae283f5b"
+    },
+    {
+      "path": "contracts/acceptance_cases.json",
+      "size_bytes": 20831,
+      "sha256": "5a30705ecf8163507271e29e9132a1c6a1f140ae1e4f73407c203d76cab1737b"
+    },
+    {
+      "path": "contracts/backlog.json",
+      "size_bytes": 21344,
+      "sha256": "cd188826ea34ac7fbc2561f0aa1a02bd1c04c44c1192d891463b260cd430f0bb"
+    },
+    {
+      "path": "contracts/domain.schema.json",
+      "size_bytes": 29238,
+      "sha256": "ccfc3177268991f4c0126f7d9b4176ecddcdd9d440cbdc5dbf9140f0cab8b17b"
+    },
+    {
+      "path": "docs/00_INSTITUTIONAL_PLATFORM.md",
+      "size_bytes": 13939,
+      "sha256": "1723218d663826fc69307a988a700eaff625805629cfab75572c42fb919e0463"
+    },
+    {
+      "path": "docs/00_INTEL_WORKSTATION.md",
+      "size_bytes": 6947,
+      "sha256": "41255917a6375e55f6dfc5f7e601d8bd9c382b4e34dc1a5a2eef87e7acbd5e1b"
+    },
+    {
+      "path": "docs/00_LIVE_MARKET_DATA.md",
+      "size_bytes": 6691,
+      "sha256": "c38277863414e398df06309b2d4333e785b635fcd76d022c1999344eb636ec1f"
+    },
+    {
+      "path": "docs/00_TRADING_ALGORITHM_AND_AUTOMATION.md",
+      "size_bytes": 21979,
+      "sha256": "afb2213e767ed684a7dd64ef7818cbe6c5432c71ea63f5c3704c2c2e92ede344"
+    },
+    {
+      "path": "docs/01_PRODUCT_REQUIREMENTS.md",
+      "size_bytes": 9073,
+      "sha256": "23a3e16ec3f8e506078eb058933b50857c1ddc7ea9ef76175f93be156ebe5ed3"
+    },
+    {
+      "path": "docs/02_ARCHITECTURE.md",
+      "size_bytes": 8984,
+      "sha256": "dce7a1d86909862a9ec6a7c68af6a438344d46ffef2efa2d4892341edbe900d5"
+    },
+    {
+      "path": "docs/03_FINANCIAL_MEMORY.md",
+      "size_bytes": 10228,
+      "sha256": "82dbb9eaac3abc499497dd9f71511a1691a70f093cc099685d09ba4f52b3ddf6"
+    },
+    {
+      "path": "docs/04_DATA_ACQUISITION.md",
+      "size_bytes": 8928,
+      "sha256": "1ac22ba24cc68a5e3590ead3e558ebaa4cb4d070fdbd9cb96e8e0ba0a9fa1217"
+    },
+    {
+      "path": "docs/05_RESEARCH_ALGORITHM.md",
+      "size_bytes": 10746,
+      "sha256": "07d26a68f552e8fa86c08956a3a6815c3cb07b7b65f0bae06995fc0690f09038"
+    },
+    {
+      "path": "docs/06_API_AND_CONTRACTS.md",
+      "size_bytes": 9497,
+      "sha256": "035cb13e9fec2dca8254d06fd95dcbc3ecf18399f8b2907ee57a6f049ad7fd39"
+    },
+    {
+      "path": "docs/07_WORKSPACE_EXPERIENCE.md",
+      "size_bytes": 5393,
+      "sha256": "b382754a651eff53557ab78b3c2f790e2f2524dd5fd22713fe3c6bd4a217a9ad"
+    },
+    {
+      "path": "docs/08_PORTFOLIO_AND_EXECUTION.md",
+      "size_bytes": 6586,
+      "sha256": "8f24fb1964c8f9ad6ab74caf7f76d1f9d4c0e5e69280d40ba1532e242fdc478d"
+    },
+    {
+      "path": "docs/09_IMPLEMENTATION_PLAN.md",
+      "size_bytes": 10895,
+      "sha256": "ca7894243d24412185bbf4f900aaa8ba1ecd146bbffb2f299754311d27ce67da"
+    },
+    {
+      "path": "docs/10_ACCEPTANCE_AND_EVALUATION.md",
+      "size_bytes": 10144,
+      "sha256": "d85ec9886470c00786ab96c5428182ff4088f870ab1619c674b3aa529afae36e"
+    },
+    {
+      "path": "docs/11_OPERATIONS_AND_SECURITY.md",
+      "size_bytes": 6222,
+      "sha256": "046a2b12e3735d1fd8ee00c69e4e78c6008b896f15d08baa9b7234d06d853c0f"
+    },
+    {
+      "path": "docs/12_DECISIONS_AND_SOURCES.md",
+      "size_bytes": 6513,
+      "sha256": "70ede10113e7183fd22e1eb53ca327175193404046b99b891854a54483a49b65"
+    },
+    {
+      "path": "docs/13_KNOWLEDGE_AND_MODELS.md",
+      "size_bytes": 7193,
+      "sha256": "c8105fa8b978dd1dd1264fc55d68e419d2cb1c81aa98954e771c5af494344012"
+    },
+    {
+      "path": "docs/14_MODEL_INSTRUCTIONS.md",
+      "size_bytes": 5267,
+      "sha256": "712cdef008850866d9d3b67bf9b3d0d2b67318ff388f48703f25a39bea2064fe"
+    },
+    {
+      "path": "docs/15_MODEL_PROGRAMME.md",
+      "size_bytes": 10899,
+      "sha256": "1d5708f022f476510788b3215673748d8a05269e04d4ced1239993b516e5756f"
+    },
+    {
+      "path": "docs/16_COMPANY_MEMORY_AND_LEARNING.md",
+      "size_bytes": 10615,
+      "sha256": "347bc6b322bdb16bbb51021b5687ac19e162bdb1f1093e859e8e589cdeac3ad7"
+    },
+    {
+      "path": "examples/aster_original.txt",
+      "size_bytes": 122,
+      "sha256": "a0b5718ebdcb2f16d324283ae045ccadbbb29d0dbf1525e8a9ccc52caf5fc5a1"
+    },
+    {
+      "path": "examples/aster_revised.txt",
+      "size_bytes": 120,
+      "sha256": "df08c03b46f3d361bc558ca05513c763f1ff665743fe178366f8cb1d60356826"
+    },
+    {
+      "path": "examples/entities.json",
+      "size_bytes": 941,
+      "sha256": "cac4f60b3e20fe59a0fc4fccb7004a6452ec057ee0ed6e4f03b79735d38fc910"
+    },
+    {
+      "path": "examples/evidence_policy_cases.json",
+      "size_bytes": 573,
+      "sha256": "c367d7fda1ff0a44b3e1689bc5c4a3632cfda1171f9bd445d3d3042be08d7e1b"
+    },
+    {
+      "path": "examples/institutional_packet/Desk_memo.docx",
+      "size_bytes": 37038,
+      "sha256": "b5b937737d8d33df4cab856c502fb5c561adc3fb182b7642d3b8f37e34071e20"
+    },
+    {
+      "path": "examples/institutional_packet/Risk_brief.pptx",
+      "size_bytes": 34932,
+      "sha256": "082d193b711c6aaac03ba209bb19538e1b89a2d9472b028fbfacbfc8aeafb656"
+    },
+    {
+      "path": "examples/institutional_packet/Scenario.xlsx",
+      "size_bytes": 5869,
+      "sha256": "82925672a89d66225c5dc36f143a48078f945d30288c8c4a83daf21fdb26a191"
+    },
+    {
+      "path": "examples/memory_records.json",
+      "size_bytes": 7568,
+      "sha256": "d568bce1e127c35d524f219a7482ce46c95ffd7b9cf16b669fbdf7384c910bfc"
+    },
+    {
+      "path": "examples/requests.json",
+      "size_bytes": 1157,
+      "sha256": "19c9c08b46f062f52d52b0f356f0c4f5373047d492af612c779d77a44930b96d"
+    },
+    {
+      "path": "examples/temporal_expectations.json",
+      "size_bytes": 3383,
+      "sha256": "cba67aadd9a151c8002e03afcddd9a16f05ff48175b574322be7961a0838a449"
+    },
+    {
+      "path": "examples/trading_policy_cases.json",
+      "size_bytes": 720,
+      "sha256": "b4845c91221fd1656003e58e89b1277b3fe996c232c10e33da5ca0408e9569ea"
+    },
+    {
+      "path": "reference/check_market_data.py",
+      "size_bytes": 1759,
+      "sha256": "60b3ea656245b070ea75644df55670efa3d49a8166b926c877315476d7e41d67"
+    },
+    {
+      "path": "reference/check_trading_policy.py",
+      "size_bytes": 1478,
+      "sha256": "4d3f0237557943a10559d24bae35d4ce5628ce6700376fabcf81a243bb6c5115"
+    },
+    {
+      "path": "reference/company_memory_demo.py",
+      "size_bytes": 6638,
+      "sha256": "7d47a7511785ce7af3e86a0bcc5851b633f087cd3f870525327333d18f49cfb7"
+    },
+    {
+      "path": "reference/cpu_workstation_check.py",
+      "size_bytes": 4051,
+      "sha256": "91d763e773c4a05cab83eec62121e4bc38152d2b4f779c97670842df66b8e7c6"
+    },
+    {
+      "path": "reference/live_quote_probe.py",
+      "size_bytes": 3905,
+      "sha256": "129d215cc74e93584a3f6ca29af00284890bd84027ba05b2c070edb9e4bef98d"
+    },
+    {
+      "path": "reference/render_risk_packet.py",
+      "size_bytes": 3433,
+      "sha256": "b02146cd2229ca2d05d2c5a82af83bbfb44d33f0848a0c272073793990cd2c5a"
+    },
+    {
+      "path": "reference/risk_packet_requirements.txt",
+      "size_bytes": 56,
+      "sha256": "099afa0d3748bba7307140ca30b6d1278ac94705b7d324e88dc40b401952be9d"
+    }
+  ]
+}

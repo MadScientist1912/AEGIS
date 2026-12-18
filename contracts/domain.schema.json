@@ -1,0 +1,1298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.example/contracts/domain-v1.schema.json",
+  "title": "AEGIS initial domain contracts",
+  "description": "Proposed wire contracts. The example domain is a schema identifier and does not require network resolution.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ObservationRecord"
+    },
+    {
+      "$ref": "#/$defs/FactRecord"
+    },
+    {
+      "$ref": "#/$defs/DocumentRecord"
+    },
+    {
+      "$ref": "#/$defs/AssertionRecord"
+    },
+    {
+      "$ref": "#/$defs/SearchRequest"
+    },
+    {
+      "$ref": "#/$defs/InvestigationRequest"
+    },
+    {
+      "$ref": "#/$defs/HypothesisSpec"
+    },
+    {
+      "$ref": "#/$defs/ExperimentSpec"
+    },
+    {
+      "$ref": "#/$defs/DecisionProposal"
+    },
+    {
+      "$ref": "#/$defs/EventEnvelope"
+    }
+  ],
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "TemporalQuery": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "current",
+            "market_as_of",
+            "system_as_of"
+          ]
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "as_of"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "current"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "as_of": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "as_of": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RecordMetadata": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "workspace_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "source_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "entitlement_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "logical_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_available_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availability_precision": {
+          "enum": [
+            "exact",
+            "date_only",
+            "upper_bound",
+            "unknown"
+          ]
+        },
+        "availability_basis": {
+          "enum": [
+            "publisher_timestamp",
+            "release_vintage",
+            "capture_time",
+            "user_attested",
+            "unknown"
+          ]
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "stored_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0
+        },
+        "evidence_class": {
+          "enum": [
+            "observed",
+            "inferred",
+            "user_entered",
+            "synthetic"
+          ]
+        },
+        "data_mode": {
+          "enum": [
+            "live",
+            "historical",
+            "user_import",
+            "synthetic"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "record_id",
+        "workspace_id",
+        "source_id",
+        "entitlement_id",
+        "logical_key",
+        "source_available_at",
+        "availability_precision",
+        "availability_basis",
+        "received_at",
+        "stored_at",
+        "revision_of",
+        "provenance_ids",
+        "evidence_class",
+        "data_mode"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "availability_precision": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_available_at": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_available_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "data_mode": {
+                "const": "synthetic"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_class": {
+                "const": "synthetic"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ObservationRecord": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RecordMetadata"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "observation"
+            },
+            "instrument_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "series_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "event_time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "metric": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "quality_flags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "record_type",
+            "instrument_id",
+            "series_id",
+            "event_time",
+            "metric",
+            "value",
+            "unit",
+            "currency",
+            "quality_flags"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "instrument_id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            },
+            {
+              "properties": {
+                "series_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "FactRecord": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RecordMetadata"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "financial_fact"
+            },
+            "entity_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "metric": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "period_start": {
+              "type": "string",
+              "format": "date"
+            },
+            "period_end": {
+              "type": "string",
+              "format": "date"
+            },
+            "accounting_basis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dimensions": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "record_type",
+            "entity_id",
+            "metric",
+            "value",
+            "unit",
+            "period_start",
+            "period_end",
+            "accounting_basis",
+            "dimensions",
+            "evidence_ids"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "DocumentRecord": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RecordMetadata"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "document"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "content_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mime_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "language": {
+              "type": "string",
+              "minLength": 1
+            },
+            "extraction_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entity_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "record_type",
+            "title",
+            "source_url",
+            "content_hash",
+            "content_path",
+            "mime_type",
+            "language",
+            "extraction_version",
+            "entity_ids"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "AssertionRecord": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RecordMetadata"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_type": {
+              "const": "assertion"
+            },
+            "subject_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "predicate": {
+              "type": "string",
+              "minLength": 1
+            },
+            "object_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "object_value": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "valid_from": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "valid_to": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "verification_state": {
+              "enum": [
+                "proposed",
+                "verified",
+                "disputed",
+                "retracted"
+              ]
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "confidence_method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "record_type",
+            "subject_id",
+            "predicate",
+            "object_id",
+            "object_value",
+            "valid_from",
+            "valid_to",
+            "verification_state",
+            "confidence",
+            "confidence_method",
+            "evidence_ids"
+          ]
+        },
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "object_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "object_value": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "object_id": {
+                  "type": "null"
+                },
+                "object_value": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "Budget": {
+      "type": "object",
+      "properties": {
+        "max_iterations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "max_wall_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "max_model_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_external_requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_cost": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "properties": {
+                "amount": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "max_iterations",
+        "max_wall_seconds",
+        "max_model_tokens",
+        "max_external_requests",
+        "max_cost"
+      ],
+      "additionalProperties": false
+    },
+    "SearchRequest": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "temporal": {
+          "$ref": "#/$defs/TemporalQuery"
+        },
+        "entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "instrument_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "evidence_classes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "observed",
+              "inferred",
+              "user_entered",
+              "synthetic"
+            ]
+          },
+          "minItems": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "query",
+        "temporal",
+        "entity_ids",
+        "instrument_ids",
+        "evidence_classes",
+        "limit"
+      ],
+      "additionalProperties": false
+    },
+    "InvestigationRequest": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "temporal": {
+          "$ref": "#/$defs/TemporalQuery"
+        },
+        "entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "instrument_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "portfolio_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mandate_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        }
+      },
+      "required": [
+        "question",
+        "temporal",
+        "entity_ids",
+        "instrument_ids",
+        "portfolio_id",
+        "mandate_id",
+        "budget"
+      ],
+      "additionalProperties": false
+    },
+    "Prediction": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observable_metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "horizon_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "outcome_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "probability": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "probability_status": {
+          "enum": [
+            "qualitative",
+            "uncalibrated",
+            "calibrated",
+            "synthetic"
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "observable_metric",
+        "horizon_end",
+        "outcome_rule",
+        "probability",
+        "probability_status"
+      ],
+      "additionalProperties": false
+    },
+    "HypothesisSpec": {
+      "type": "object",
+      "properties": {
+        "hypothesis_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "workspace_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "instrument_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0
+        },
+        "predictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prediction"
+          },
+          "minItems": 1
+        },
+        "invalidation_rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "author_model_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "hypothesis_id",
+        "workspace_id",
+        "title",
+        "explanation",
+        "alternatives",
+        "instrument_ids",
+        "evidence_ids",
+        "predictions",
+        "invalidation_rules",
+        "assumptions",
+        "snapshot_hash",
+        "author_model_version"
+      ],
+      "additionalProperties": false
+    },
+    "ExperimentSpec": {
+      "type": "object",
+      "properties": {
+        "experiment_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "workspace_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "hypothesis_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "strategy_commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "temporal_mode": {
+          "enum": [
+            "market_as_of",
+            "system_as_of"
+          ]
+        },
+        "train_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "train_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validation_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validation_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "test_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "test_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fee_model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fill_model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "universe_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "benchmark_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "workspace_id",
+        "hypothesis_id",
+        "strategy_commit",
+        "model_version",
+        "policy_version",
+        "snapshot_hash",
+        "temporal_mode",
+        "train_start",
+        "train_end",
+        "validation_start",
+        "validation_end",
+        "test_start",
+        "test_end",
+        "seed",
+        "fee_model_version",
+        "fill_model_version",
+        "universe_version",
+        "benchmark_ids",
+        "budget"
+      ],
+      "additionalProperties": false
+    },
+    "OrderIntent": {
+      "type": "object",
+      "properties": {
+        "instrument_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "side": {
+          "enum": [
+            "buy",
+            "sell"
+          ]
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^(0\\.[0-9]*[1-9][0-9]*|[1-9][0-9]*(\\.[0-9]+)?)$"
+        },
+        "order_type": {
+          "enum": [
+            "market",
+            "limit"
+          ]
+        },
+        "limit_price": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "time_in_force": {
+          "enum": [
+            "day",
+            "gtc",
+            "ioc"
+          ]
+        }
+      },
+      "required": [
+        "instrument_id",
+        "side",
+        "quantity",
+        "order_type",
+        "limit_price",
+        "time_in_force"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "order_type": {
+                "const": "limit"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "limit_price": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "limit_price": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DecisionProposal": {
+      "type": "object",
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "portfolio_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "strategy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0
+        },
+        "decision_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "enum": [
+            "maintain",
+            "rebalance"
+          ]
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OrderIntent"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "requested_policy_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "proposal_id",
+        "portfolio_id",
+        "strategy_version",
+        "model_version",
+        "snapshot_hash",
+        "evidence_ids",
+        "decision_time",
+        "rationale",
+        "action",
+        "orders",
+        "requested_policy_version"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "maintain"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "orders": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "orders": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "EventEnvelope": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "event_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correlation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "causation_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "payload": {
+          "type": "object"
+        },
+        "payload_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "event_id",
+        "schema_version",
+        "event_type",
+        "workspace_id",
+        "occurred_at",
+        "recorded_at",
+        "actor_id",
+        "correlation_id",
+        "causation_id",
+        "payload",
+        "payload_hash"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
